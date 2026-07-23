@@ -1,0 +1,174 @@
+/* ===== 90s HORROR REVIEWS — pure 90s chaos ===== */
+:root{
+  --neon-green:#00ff66;
+  --neon-pink:#ff33cc;
+  --neon-cyan:#00ffff;
+  --neon-yellow:#ffff00;
+  --bg:#000000;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  padding:0;
+  background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 20h40M20 0v40' stroke='%23220022' stroke-width='1'/%3E%3C/svg%3E") repeat;
+  color:var(--neon-green);
+  font-family:'Comic Sans MS','Comic Sans',cursive;
+  text-align:center;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 2l7 18 8 2-8 8-2z' fill='%23ff33cc'/%3E%3C/svg%3E"),auto;
+}
+
+a{color:var(--neon-cyan);}
+a:visited{color:#cc66ff;}
+a:hover{color:var(--neon-yellow);text-decoration:underline overline;}
+
+h1{
+  font-size:48px;
+  margin:10px 0;
+  text-shadow:0 0 6px var(--neon-pink),0 0 12px var(--neon-pink);
+  color:var(--neon-yellow);
+}
+h2{color:var(--neon-pink);text-shadow:0 0 5px var(--neon-pink);}
+h3{color:var(--neon-cyan);}
+
+/* Tiled top banner */
+.banner{
+  background:repeating-linear-gradient(90deg,#000 0 20px,#110011 20px 40px);
+  border:4px ridge var(--neon-pink);
+  padding:10px;
+  margin:0 0 0 0;
+}
+
+/* Marquee styling */
+marquee{color:var(--neon-yellow);font-size:20px;}
+
+/* Table-based layout container */
+.frame{
+  width:760px;
+  margin:0 auto;
+  border:4px outset #660066;
+  background:rgba(0,0,0,.55);
+  padding:14px;
+}
+
+nav{
+  margin:14px 0;
+  padding:8px;
+  border:2px dashed var(--neon-cyan);
+  font-size:18px;
+}
+
+nav a{margin:0 10px;text-decoration:none;font-weight:bold;}
+nav a:hover{text-shadow:0 0 6px var(--neon-yellow);}
+
+/* Review card */
+.review{
+  border:3px groove var(--neon-green);
+  background:#0a000a;
+  padding:12px;
+  margin:16px 0;
+  text-align:left;
+}
+.review h3{color:var(--neon-cyan);margin-top:0;}
+.poster{
+  float:left;
+  width:120px;
+  height:170px;
+  margin:0 14px 8px 0;
+  background:repeating-linear-gradient(135deg,#220022 0 10px,#000 10px 20px);
+  border:2px solid var(--neon-pink);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--neon-yellow);font-size:10px;text-align:center;
+}
+.rating{color:var(--neon-yellow);font-size:22px;letter-spacing:3px;}
+
+/* Visitor counter */
+.counter{
+  display:inline-block;
+  background:#000;
+  border:2px inset #333;
+  color:var(--neon-green);
+  font-family:'Courier New',monospace;
+  padding:3px 8px;
+  letter-spacing:6px;
+}
+
+footer{
+  margin-top:20px;padding:14px;
+  border-top:3px ridge var(--neon-pink);
+  font-size:14px;color:#aaa;
+}
+
+.badge{
+  display:inline-block;
+  border:2px ridge var(--neon-cyan);
+  padding:6px 10px;margin:6px;
+  background:#000;
+  font-size:12px;
+}
+
+hr{border:0;border-top:2px dotted var(--neon-pink);margin:18px 0;}
+
+/* blinking construction notice */
+.blink{animation:blink 1s steps(2,start) infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+p{line-height:1.6;font-size:16px;}
+
+/* Table styling for review listings */
+table.reviews-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:16px 0;
+}
+table.reviews-table th{
+  background:#1a001a;
+  color:var(--neon-yellow);
+  border:2px ridge var(--neon-pink);
+  padding:8px;
+  font-size:14px;
+}
+table.reviews-table td{
+  border:1px groove var(--neon-green);
+  padding:6px 8px;
+  font-size:14px;
+}
+table.reviews-table tr:hover{background:#110011;}
+
+/* Top 10 list */
+.top10{
+  text-align:left;
+  counter-reset:rank;
+}
+.top10 li{
+  list-style:none;
+  counter-increment:rank;
+  border:3px groove var(--neon-green);
+  background:#0a000a;
+  padding:12px;
+  margin:10px 0;
+}
+.top10 li::before{
+  content:counter(rank);
+  display:inline-block;
+  width:40px;height:40px;
+  background:var(--neon-pink);
+  color:#000;
+  font-size:28px;
+  font-weight:bold;
+  text-align:center;
+  line-height:40px;
+  border-radius:50%;
+  margin-right:10px;
+  vertical-align:middle;
+}
+
+/* Guestbook */
+.guestbook-entry{
+  border:2px dashed var(--neon-cyan);
+  padding:10px;
+  margin:10px 0;
+  text-align:left;
+  background:#0a000a;
+}
